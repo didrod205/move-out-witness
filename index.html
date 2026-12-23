@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move-out Witness: photo evidence for your deposit</title>
+<meta name="description" content="Compare move-in and move-out photos with NVIDIA Nemotron 3.5 Super VL on Nebius Token Factory. Get a dated, fingerprinted condition report for your deposit.">
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+:root{--ink:#16181d;--mute:#5d6370;--line:#e3e5ea;--bg:#f7f7f5;--card:#fff;--acc:#d9480f;--accbg:#fff1ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Pretendard",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-feature-settings:"cv11","ss01"}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+header h1{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}
+header p{margin:0;color:var(--mute);max-width:720px}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:12px 6px 0 0;color:var(--mute);background:var(--card)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+.step h2{font-size:16px;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.slot{border:1.5px dashed #c9ccd3;border-radius:12px;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer;background:#fafafa}
+.slot img{width:100%;display:block}
+.slot .lab{position:absolute;left:10px;top:10px;background:rgba(22,24,29,.82);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}
+.slot .hint{color:var(--mute);font-size:14px;padding:20px;text-align:center}
+.slot input{display:none}
+.fp{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--mute);word-break:break-all;margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 16px;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:default}
+.trace{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#16181d;color:#e9eaee;border-radius:10px;padding:12px 14px;margin-top:14px;white-space:pre-wrap;min-height:44px}
+.trace b{color:#ffb38f;font-weight:600}
+.result{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:6px}
+.stage{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.stage img{width:100%;display:block}
+.box{position:absolute;border:2.5px solid var(--acc);border-radius:6px}
+.box.pre{border-style:dashed;border-color:#16181d}
+.box span{position:absolute;left:-2px;top:-24px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:1px 7px;border-radius:5px}
+.box.pre span{background:#16181d}
+.tog{display:flex;gap:6px;margin-bottom:8px}
+.tog button{padding:6px 12px;font-size:13px}
+.list h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px}
+.item .id{flex:none;width:24px;height:24px;border-radius:6px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.item.pre .id{background:#16181d}
+.item b{display:block;font-size:14px}
+.item small{color:var(--mute)}
+.conf{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:6px;color:var(--mute)}
+label.f{display:block;font-size:13px;color:var(--mute)}
+input[type=text],input[type=date]{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-top:4px}
+.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+textarea{width:100%;min-height:200px;font:inherit;font-size:14px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:12px}
+.note{font-size:12.5px;color:var(--mute);margin-top:10px}
+.err{color:var(--acc);font-weight:600;margin-top:8px}
+footer{margin-top:28px;font-size:12.5px;color:var(--mute)}
+footer a{color:var(--ink)}
+.empty{color:var(--mute);font-size:14px}
+@media (max-width:760px){.pair,.result,.grid3{grid-template-columns:1fr}header h1{font-size:24px}.slot{min-height:140px}}
+@media print{body{background:#fff}.noprint,.trace,button{display:none!important}.step{border:0;padding:0}.result{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Move-out Witness</h1>
+  <p>Renters lose deposits over marks that were already there. Take the same photo at move-in and move-out. A vision model on Nebius Token Factory compares each pair, separates <b>new changes</b> from <b>pre-existing marks</b>, and gives you a dated, fingerprinted report you can send to your landlord.</p>
+  <span class="pill">Vision: NVIDIA Nemotron 3.5 Super VL</span><span class="pill">Message: Qwen3 30B A3B Instruct</span><span class="pill">Served by Nebius Token Factory</span>
+</header>
+
+<section class="step">
+  <h2><span class="n">1</span>Add a photo pair of the same spot</h2>
+  <div class="pair">
+    <div>
+      <label class="slot" id="slotA"><span class="lab">Move-in</span><span class="hint">Tap to add the move-in photo</span><input type="file" accept="image/*" id="fileA"></label>
+      <div class="fp" id="fpA"></div>
+    </div>
+    <div>
+      <label class="slot" id="slotB"><span class="lab">Move-out</span><span class="hint">Tap to add the move-out photo</span><input type="file" accept="image/*" id="fileB"></label>
+      <div class="fp" id="fpB"></div>
+    </div>
+  </div>
+  <div class="row">
+    <button class="ghost" id="sample">Use sample pair</button>
+    <span class="note">Photos are resized to 1024 px in your browser and sent only for this comparison. Nothing is stored by this demo.</span>
+  </div>
+</section>
+
+<section class="step">
+  <h2><span class="n">2</span>Compare with the vision model</h2>
+  <button id="go" disabled>Compare photos</button>
+  <div class="trace" id="trace">Waiting for a photo pair.</div>
+  <div id="err" class="err"></div>
+  <div class="result" id="result" style="display:none">
+    <div>
+      <div class="tog"><button class="ghost" id="showB">Move-out with marks</button><button class="ghost" id="showA">Move-in</button></div>
+      <div class="stage" id="stage"><img id="stageImg" alt="Photo under review"></div>
+      <p class="note">Solid boxes: new since move-in. Dashed boxes: visible in both photos. The model describes what it sees; it does not decide who pays.</p>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="step">
+  <h2><span class="n">3</span>Draft the message and save the report</h2>
+  <div class="grid3">
+    <label class="f">Rental address<input type="text" id="addr" placeholder="e.g. Flat 3, 12 Example Street"></label>
+    <label class="f">Move-in date<input type="date" id="d1"></label>
+    <label class="f">Move-out date<input type="date" id="d2"></label>
+  </div>
+  <div class="row"><button id="draft" disabled>Draft message to landlord</button><button class="ghost" id="print" disabled>Save report as PDF</button></div>
+  <div class="trace" id="trace2" style="display:none"></div>
+  <textarea id="msg" placeholder="The drafted message appears here. Edit it before you send it." style="display:none"></textarea>
+</section>
+
+<footer>
+  Open source: <a href="https://github.com/didrod205/move-out-witness">github.com/didrod205/move-out-witness</a> (MIT). Sample photos were generated with ChatGPT for this demo. Idea, code, copy and video were made by Claude (AI agent); the entrant Kyoungchan Yang reviewed and approved. Not legal advice.
+</footer>
+</div>
+<script>
+const API = "https://move-out-witness.gdode2080.workers.dev";
+const PRICE_NOTE = "USD estimate from Token Factory catalog prices";
+const S = { A: null, B: null, fpA: "", fpB: "", findings: [], view: "B" };
+const $ = (id) => document.getElementById(id);
+
+async function toJpeg(src) {
+  const img = new Image(); img.crossOrigin = "anonymous";
+  await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = src; });
+  const k = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.86);
+}
+async function sha256(dataUrl) {
+  const bin = Uint8Array.from(atob(dataUrl.split(",")[1]), (c) => c.charCodeAt(0));
+  const h = await crypto.subtle.digest("SHA-256", bin);
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function setSlot(which, src, name) {
+  const data = await toJpeg(src);
+  S[which] = data; S["fp" + which] = await sha256(data);
+  const slot = $("slot" + which);
+  slot.querySelector(".hint")?.remove(); slot.querySelector("img")?.remove();
+  const im = new Image(); im.src = data; im.alt = which === "A" ? "Move-in photo" : "Move-out photo"; slot.appendChild(im);
+  $("fp" + which).textContent = `${name || "photo"} | added ${new Date().toLocaleString()} | SHA-256 ${S["fp" + which]}`;
+  $("go").disabled = !(S.A && S.B);
+  if (S.A && S.B) $("trace").textContent = "Ready. Press Compare photos.";
+}
+for (const w of ["A", "B"]) {
+  $("file" + w).addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => setSlot(w, r.result, f.name); r.readAsDataURL(f); });
+}
+$("sample").onclick = async () => { await setSlot("A", "samples/move-in.jpg", "sample move-in.jpg"); await setSlot("B", "samples/move-out.jpg", "sample move-out.jpg"); };
+
+function fmtTrace(t, label) {
+  const cost = t.usd != null ? `$${t.usd.toFixed(5)}` : "n/a";
+  return `<b>${label}</b>\nmodel      ${t.model}\nendpoint   api.tokenfactory.nebius.com/v1/chat/completions\nlatency    ${(t.ms / 1000).toFixed(2)} s\ntokens     in ${t.prompt_tokens}${t.image_tokens ? ` (image ${t.image_tokens})` : ""}, out ${t.completion_tokens}${t.reasoning_tokens ? ` (reasoning ${t.reasoning_tokens})` : ""}\ncost       ${cost} (${PRICE_NOTE})`;
+}
+async function post(path, body) {
+  const r = await fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({ error: "Bad response" }));
+  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+}
+function render() {
+  $("stageImg").src = S.view === "B" ? S.B : S.A;
+  document.querySelectorAll(".box").forEach((b) => b.remove());
+  if (S.view !== "B") return;
+  for (const f of S.findings) {
+    if (!f.box) continue;
+    const [x1, y1, x2, y2] = f.box; const d = document.createElement("div");
+    d.className = "box" + (f.status === "pre-existing" ? " pre" : "");
+    Object.assign(d.style, { left: x1 / 10 + "%", top: y1 / 10 + "%", width: Math.max(2, (x2 - x1) / 10) + "%", height: Math.max(2, (y2 - y1) / 10) + "%" });
+    d.innerHTML = `<span>${f.id}</span>`; $("stage").appendChild(d);
+  }
+}
+function list(unchanged) {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const block = (title, arr, cls) => `<h3>${title} (${arr.length})</h3>` + (arr.length ? arr.map((f) => `<div class="item ${cls}"><div class="id">${f.id}</div><div><b>${esc(f.item)}<span class="conf">${f.confidence}</span></b><small>${esc(f.surface)}. ${esc(f.description)}</small></div></div>`).join("") : `<p class="empty">None found.</p>`);
+  $("list").innerHTML = block("New since move-in", S.findings.filter((f) => f.status === "new"), "") + block("Already there at move-in", S.findings.filter((f) => f.status === "pre-existing"), "pre") + (unchanged ? `<p class="note">${esc(unchanged)}</p>` : "");
+}
+$("go").onclick = async () => {
+  $("go").disabled = true; $("err").textContent = "";
+  const t0 = performance.now();
+  $("trace").innerHTML = "<b>Calling Nemotron 3.5 Super VL on Nebius Token Factory...</b>\nsending 2 images (move-in, move-out) + comparison instructions";
+  const tick = setInterval(() => { $("trace").innerHTML = `<b>Calling Nemotron 3.5 Super VL on Nebius Token Factory...</b>\nsending 2 images (move-in, move-out) + comparison instructions\nwaiting ${((performance.now() - t0) / 1000).toFixed(1)} s`; }, 100);
+  try {
+    const j = await post("/compare", { before: S.A, after: S.B });
+    clearInterval(tick);
+    S.findings = j.findings; S.view = "B";
+    $("trace").innerHTML = fmtTrace(j.trace, "Nemotron 3.5 Super VL compared the pair") + `\nfindings   ${j.findings.filter((f) => f.status === "new").length} new, ${j.findings.filter((f) => f.status === "pre-existing").length} pre-existing`;
+    $("result").style.display = "grid"; render(); list(j.unchanged_note);
+    $("draft").disabled = false; $("print").disabled = false;
+  } catch (e) { clearInterval(tick); $("trace").textContent = "Comparison failed."; $("err").textContent = e.message; }
+  $("go").disabled = false;
+};
+$("showA").onclick = () => { S.view = "A"; render(); };
+$("showB").onclick = () => { S.view = "B"; render(); };
+$("draft").onclick = async () => {
+  $("draft").disabled = true; $("trace2").style.display = "block"; $("trace2").innerHTML = "<b>Calling Qwen3 30B A3B Instruct on Nebius Token Factory...</b>";
+  try {
+    const j = await post("/letter", { findings: S.findings, address: $("addr").value, movein_date: $("d1").value, moveout_date: $("d2").value });
+    $("trace2").innerHTML = fmtTrace(j.trace, "Qwen3 30B A3B Instruct drafted the message");
+    $("msg").style.display = "block";
+    $("msg").value = j.message + `\n\nAttached photo fingerprints (SHA-256)\nMove-in:  ${S.fpA}\nMove-out: ${S.fpB}`;
+  } catch (e) { $("trace2").textContent = "Draft failed: " + e.message; }
+  $("draft").disabled = false;
+};
+$("print").onclick = () => { S.view = "B"; render(); window.print(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+You compare two photos of the same rental room corner taken from the same position. IMAGE A was taken at move-in, IMAGE B at move-out.
+List every visible difference in the room surfaces (walls, floor, baseboard, window, outlet). Also list marks that are visible in BOTH photos as "pre-existing" so the tenant is not blamed for them.
+Do not judge legal responsibility or cost. Only describe what you can see. If unsure, set confidence to "low".
+Return ONLY JSON, no markdown:
+{"findings":[{"id":1,"status":"new" or "pre-existing","item":"short name","surface":"wall|floor|baseboard|window|ceiling|fixture|other","description":"one sentence of what is visible","box":[x1,y1,x2,y2],"confidence":"high|medium|low"}],"unchanged_note":"one sentence"}
+box is the region in IMAGE B, coordinates normalised 0-1000 (x to the right, y down).
