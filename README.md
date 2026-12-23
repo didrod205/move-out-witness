@@ -37,11 +37,13 @@ Nebius Token Factory  ->  Nemotron 3.5 Super VL  |  Qwen3 30B A3B Instruct
 2. Deploy `worker/worker.js` as a Cloudflare Worker (module syntax) with a secret `NEBIUS_API_KEY` and a KV binding named `RL`.
 3. Set `API` at the top of the script in `index.html` to your Worker URL and serve the folder with any static server, for example `python3 -m http.server 8080`.
 
-## Limits and honesty
-- The model can miss small marks or mark a lighting change as a stain. Each finding shows a confidence level, and the tenant edits the message before sending.
-- Not legal advice. The app does not judge normal wear or deposit law.
-- The sample photos in `samples/` were generated with ChatGPT for the demo; they are not a real apartment.
-- Idea, code, copy and video were made by Claude (AI agent); the entrant Kyoungchan Yang reviewed and approved.
+## Limitations (please read)
+- The demo pair in `samples/` is AI generated (made with ChatGPT for this demo). It is not a real apartment.
+- I have not yet measured the false positive or false negative rate on real tenant photos. The four sample runs on the demo pair found the same four new changes each time, but that is one synthetic pair, not an evaluation.
+- The model can miss small marks or read a lighting change as a stain. Each finding shows a confidence level, and the tenant edits the message before sending.
+- The report is a conversation aid between tenant and landlord. It is not legal evidence and not legal advice; the app does not judge normal wear, responsibility or deposit law.
+- Photos should be taken from about the same position and in similar light; very different angles reduce accuracy.
+- Idea, code, copy and video were made by Claude (AI agent); the entrant Kyoungchan Yang reviewed and approved. Sample photos were generated with ChatGPT.
 
 ## License
 MIT, see `LICENSE`.
