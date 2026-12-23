@@ -143,7 +143,7 @@ async function setSlot(which, src, name) {
   const slot = $("slot" + which);
   slot.querySelector(".hint")?.remove(); slot.querySelector("img")?.remove();
   const im = new Image(); im.src = data; im.alt = which === "A" ? "Move-in photo" : "Move-out photo"; slot.appendChild(im);
-  $("fp" + which).textContent = `${name || "photo"} | added ${new Date().toLocaleString()} | SHA-256 ${S["fp" + which]}`;
+  $("fp" + which).textContent = `${name || "photo"} | added ${new Date().toISOString().replace("T"," ").slice(0,19)} UTC | SHA-256 ${S["fp" + which]}`;
   $("go").disabled = !(S.A && S.B);
   if (S.A && S.B) $("trace").textContent = "Ready. Press Compare photos.";
 }
