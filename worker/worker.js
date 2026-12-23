@@ -14,7 +14,7 @@ const LIMITS = { ipPerMinute: 4, ipPerDay: 30, globalPerDay: 400 };
 const MAX_IMAGE_CHARS = 900000; // about 650 KB per base64 JPEG
 
 const COMPARE_PROMPT = `You compare two photos of the same rental room area taken from roughly the same position. IMAGE A was taken at move-in, IMAGE B at move-out.
-List every visible difference in the room surfaces (walls, floor, baseboard, window, ceiling, fixtures). Also list marks that are visible in BOTH photos as "pre-existing", so the tenant is not blamed for them.
+List every visible difference in the room surfaces (walls, floor, baseboard, window, ceiling, fixtures). Also list damage or marks (holes, dents, scratches, stains, scuffs, cracks) that are visible in BOTH photos as "pre-existing", so the tenant is not blamed for them. Do not list normal fixtures such as outlets, switches, windows or radiators as findings.
 Do not judge legal responsibility, normal wear or cost. Only describe what you can see. If you are unsure, set confidence to "low".
 Return ONLY JSON, no markdown:
 {"findings":[{"id":1,"status":"new" or "pre-existing","item":"short name","surface":"wall|floor|baseboard|window|ceiling|fixture|other","description":"one sentence of what is visible","box":[x1,y1,x2,y2],"confidence":"high|medium|low"}],"unchanged_note":"one sentence"}
